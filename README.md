@@ -97,7 +97,7 @@ See the bundled examples:
 - [`ContinuousStream`](examples/ContinuousStream/ContinuousStream.ino) -- free-running stream mode.
 
 A step-by-step wiring and first-reading walkthrough is here:
-[Read a laser distance module over Arduino UART](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/).
+[Read a laser distance module over Arduino UART](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/?utm_source=github&utm_medium=readme&utm_campaign=ErdiLRF&utm_content=usage).
 
 ## Also available
 
@@ -133,5 +133,5 @@ ERDI TECH LTD · 905 nm laser rangefinder modules · tommy@erdimail.com · Whats
 
 - [Email ERDI](mailto:tommy@erdimail.com)
 - [WhatsApp](https://wa.me/8613308195790)
-- [Product enquiries](https://erdilrf.com/contact/)
-- [Website](https://erdilrf.com/)
+- [Product enquiries](https://erdilrf.com/contact/?utm_source=github&utm_medium=readme&utm_campaign=ErdiLRF&utm_content=contact)
+- [Website](https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=ErdiLRF&utm_content=contact)
