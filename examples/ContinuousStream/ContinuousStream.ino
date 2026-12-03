@@ -25,6 +25,10 @@ static const bool ACKNOWLEDGE_PROTOCOL_HOLD = false;
 #if defined(HAVE_HWSERIAL1) || defined(ARDUINO_ARCH_ESP32) || \
     defined(ARDUINO_ARCH_SAM) || defined(ARDUINO_ARCH_SAMD)
   #define LRF_PORT Serial1
+  #ifndef LRF_RX_PIN
+    #define LRF_RX_PIN 16   /* ESP32: GPIO that receives the module TX line */
+    #define LRF_TX_PIN 17   /* ESP32: GPIO that drives the module RX line  */
+  #endif
 #else
   #include <SoftwareSerial.h>
   SoftwareSerial swSerial(10, 11);
@@ -46,7 +50,13 @@ void setup() {
       delay(1000);
     }
   }
+#if defined(ARDUINO_ARCH_ESP32)
+  /* ESP32: Serial1's default pins can collide with the flash pins on classic
+     ESP32 boards, so always pass the RX/TX pins explicitly (any free GPIO). */
+  LRF_PORT.begin(baud, SERIAL_8N1, LRF_RX_PIN, LRF_TX_PIN);
+#else
   LRF_PORT.begin(baud);
+#endif
   lrf.setTimeout(500);
 
   ErdiStatus st = lrf.startContinuous(ACKNOWLEDGE_PROTOCOL_HOLD);

@@ -36,12 +36,22 @@ and read the selected model's protocol notes first.
 
 Cross TX and RX and share ground. Check the module's TX logic level against the host
 before connecting (supply voltage is not the UART voltage; use a level shifter when
-they differ). Pin order is model-specific: use the model page and manual. ESP32 example:
+they differ). Pin order is model-specific: use the model page and manual. ESP32: see the ready-made [`ESP32_Serial2`](examples/ESP32_Serial2/ESP32_Serial2.ino) example (UART2, GPIO16/17, compiled for `esp32:esp32:esp32` in CI). Minimal form:
 `Serial1.begin(erdiDefaultBaud(ERDI_LRF3000A1), SERIAL_8N1, RX_PIN, TX_PIN);` then
 `ErdiLRF lrf(Serial1, ERDI_LRF3000A1);`. Family-B modules (460800 baud) need a hardware
 UART; `SoftwareSerial` cannot reach that rate.
 
 ## Install
+
+PlatformIO (`platformio.ini`):
+
+```ini
+[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+lib_deps = erdi-tech/ErdiLRF
+```
 
 - **Arduino IDE / Arduino CLI Library Manager**: Sketch -> Include Library -> Manage Libraries ->
   search `ErdiLRF` -> Install. The

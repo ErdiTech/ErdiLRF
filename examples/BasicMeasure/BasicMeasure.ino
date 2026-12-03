@@ -2,7 +2,8 @@
   BasicMeasure - single-shot ranging with an ERDI 905 nm module.
 
   Wiring (module -> board):
-    VCC  -> 3.3 V or 5 V, per your model's datasheet (family A is 3.3-5 V)
+    VCC  -> per your model's datasheet; the supply differs by model
+           (LRF22VB 3.0-3.6 V only, LRF50VB 3.3-5 V, H series 9-36 V)
     GND  -> GND
     TX   -> board RX
     RX   -> board TX
@@ -36,6 +37,10 @@ static const uint32_t BAUD_OVERRIDE = 0;   /* 0 = use the documented default */
 #if defined(HAVE_HWSERIAL1) || defined(ARDUINO_ARCH_ESP32) || \
     defined(ARDUINO_ARCH_SAM) || defined(ARDUINO_ARCH_SAMD)
   #define LRF_PORT Serial1
+  #ifndef LRF_RX_PIN
+    #define LRF_RX_PIN 16   /* ESP32: GPIO that receives the module TX line */
+    #define LRF_TX_PIN 17   /* ESP32: GPIO that drives the module RX line  */
+  #endif
 #else
   #include <SoftwareSerial.h>
   SoftwareSerial swSerial(10, 11);  /* RX = D10, TX = D11 */
@@ -65,7 +70,13 @@ void setup() {
     }
   }
 
+#if defined(ARDUINO_ARCH_ESP32)
+  /* ESP32: Serial1's default pins can collide with the flash pins on classic
+     ESP32 boards, so always pass the RX/TX pins explicitly (any free GPIO). */
+  LRF_PORT.begin(baud, SERIAL_8N1, LRF_RX_PIN, LRF_TX_PIN);
+#else
   LRF_PORT.begin(baud);
+#endif
   lrf.setTimeout(1000);
 
   Serial.print(F("ERDI "));
